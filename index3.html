@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+  <body>
+    <div id="root"></div>
+  </body>
+  <!-- 개발용 CDN -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <!-- <script src="https://unpkg.com/prop-types/prop-types.js"></script> -->
+  <script src="https://unpkg.com/prop-types@15.8.1/prop-types.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script type="text/babel">
+    function Btn({ text, changeValue }) {
+      console.log(text, "was rendered");
+      return (
+        <button
+          onClick={changeValue} //onClick은 버튼에 붙은 이벤트리스너
+          style={{
+            width: "140px",
+            backgroundColor: "tomato",
+            color: "white",
+            padding: "10px 20px", //위/아래 10px, 왼쪽/오른쪽 20px
+            border: 0, // 테두리 없음
+            borderRadius: 10,
+          }}
+        >
+          {text}
+        </button>
+      );
+    }
+
+    const MemorizedBtn = React.memo(Btn);
+    // React.memo()는 React의 성능 최적화 도구 중 하나. 함수형 컴포넌트의 불필요한 리렌더링을 방지하는 역할. React.memo()로 감싸진 함수는 새로운 props가 이전 props와 동일한 경우 리렌더링되지 안혹, 이전에 렌더링된 결과를 재사용
+    //App()이 그려지만, 산하의 함수들은 전부 다시 그려짐 >> 어플리케이션이 느려지는 원인이 될 수 있음.
+
+    // MemorizedBtn.propTypes = {
+    //   text: PropTypes.string.isRequired,
+    //   fontSize: PropTypes.number,
+    // };
+
+    function App() {
+      const [value, setValue] = React.useState("Save Changes");
+      const changeValue = () => setValue("Revert Changes");
+      return (
+        <div style={{ display: "flex", gap: "5px" }}>
+          <MemorizedBtn text={value} changeValue={changeValue} />
+          <MemorizedBtn text="Continue" />
+        </div>
+      );
+    }
+
+    const root = document.getElementById("root");
+    ReactDOM.createRoot(root).render(<App />);
+  </script>
+</html>
